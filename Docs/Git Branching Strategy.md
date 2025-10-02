@@ -1,6 +1,6 @@
-# Git Branching Strategy for Paperless-AI
+# Git Branching Strategy for Settle-UP
 
-This document outlines the comprehensive branching strategy for the paperless-ai project to ensure organized development, stable releases, and efficient collaboration.
+This document outlines the comprehensive branching strategy for the Settle-UP project to ensure organized development, stable releases, and efficient collaboration.
 
 ## Main Branches
 
