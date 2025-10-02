@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Callback</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #09f;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-container">
+        <div class="spinner"></div>
+        <h2>Completing authentication...</h2>
+        <p>Please wait while we redirect you.</p>
+    </div>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+        import { loadEnvVariables } from './js/config.js';
+
+        // Initialize Supabase client
+        async function initSupabase() {
+            // Ensure environment variables are loaded
+            await loadEnvVariables();
+
+            // Get environment variables from the window.env object
+            const SUPABASE_URL = window.env.SUPABASE_URL || '';
+            const SUPABASE_ANON_KEY = window.env.SUPABASE_ANON_KEY || '';
+
+            return createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+
+        // Initialize Supabase
+        const supabase = await initSupabase();
+
+        // Function to create or update user profile
+        async function createOrUpdateProfile(profileData) {
+            try {
+                const { data, error } = await supabase
+                    .from('profiles')
+                    .upsert({
+                        id: profileData.id,
+                        display_name: profileData.display_name,
+                        profile_picture_url: profileData.profile_picture_url,
+                        auth_provider: profileData.auth_provider
+                    }, {
+                        onConflict: 'id'
+                    });
+
+                if (error) {
+                    console.error('Error updating profile:', error);
+                    return false;
+                }
+
+                return true;
+            } catch (err) {
+                console.error('Unexpected error updating profile:', err);
+                return false;
+            }
+        }
+
+        // Handle the OAuth callback
+        async function handleAuthCallback() {
+            try {
+                // Get the current session
+                const { data: { session }, error } = await supabase.auth.getSession();
+
+                if (error) {
+                    console.error('Error getting session:', error);
+                    window.location.href = '/index.html?error=auth_failed';
+                    return;
+                }
+
+                if (!session) {
+                    console.error('No session found');
+                    window.location.href = '/index.html?error=no_session';
+                    return;
+                }
+
+                // Extract user data
+                const user = session.user;
+
+                // Extract profile data from OAuth provider
+                const displayName = user.user_metadata.full_name ||
+                                  user.user_metadata.name ||
+                                  user.email.split('@')[0];
+
+                const profilePicture = user.user_metadata.avatar_url ||
+                                     user.user_metadata.picture;
+
+                const provider = user.app_metadata.provider;
+
+                // Create or update profile
+                await createOrUpdateProfile({
+                    id: user.id,
+                    display_name: displayName,
+                    profile_picture_url: profilePicture,
+                    auth_provider: provider
+                });
+
+                // Redirect to dashboard
+                window.location.href = '/dashboard.html';
+            } catch (err) {
+                console.error('Error in auth callback:', err);
+                window.location.href = '/index.html?error=auth_failed';
+            }
+        }
+
+        // Execute when page loads
+        document.addEventListener('DOMContentLoaded', handleAuthCallback);
+    </script>
+</body>
+</html>
