@@ -40,6 +40,7 @@
     <script type="module">
         import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
         import { loadEnvVariables } from './js/config.js';
+        import { showToast } from './js/utils.js';
 
         // Initialize Supabase client
         async function initSupabase() {
@@ -90,13 +91,19 @@
 
                 if (error) {
                     console.error('Error getting session:', error);
-                    window.location.href = '/index.html?error=auth_failed';
+                    showToast('Authentication failed. Please try again.', 'error');
+                    setTimeout(() => {
+                        window.location.href = '/index.html?error=auth_failed';
+                    }, 1000);
                     return;
                 }
 
                 if (!session) {
                     console.error('No session found');
-                    window.location.href = '/index.html?error=no_session';
+                    showToast('No session found. Please try again.', 'error');
+                    setTimeout(() => {
+                        window.location.href = '/index.html?error=no_session';
+                    }, 1000);
                     return;
                 }
 
@@ -114,18 +121,27 @@
                 const provider = user.app_metadata.provider;
 
                 // Create or update profile
-                await createOrUpdateProfile({
+                const profileUpdated = await createOrUpdateProfile({
                     id: user.id,
                     display_name: displayName,
                     profile_picture_url: profilePicture,
                     auth_provider: provider
                 });
+                
+                if (profileUpdated) {
+                    showToast('Login successful!', 'success');
+                }
 
                 // Redirect to dashboard
-                window.location.href = '/dashboard.html';
+                setTimeout(() => {
+                    window.location.href = '/dashboard.html';
+                }, 1000);
             } catch (err) {
                 console.error('Error in auth callback:', err);
-                window.location.href = '/index.html?error=auth_failed';
+                showToast('Authentication failed. Please try again.', 'error');
+                setTimeout(() => {
+                    window.location.href = '/index.html?error=auth_failed';
+                }, 1000);
             }
         }
 

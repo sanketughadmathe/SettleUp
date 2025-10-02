@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - SettleUp</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>SettleUp</h1>
+        <p>Create your account</p>
+      </div>
+      
+      <div class="auth-body">
+        <!-- Social Auth Buttons -->
+        <div class="social-auth-buttons">
+          <button id="google-signup" class="btn btn-google w-full">
+            <img src="assets/icons/google-icon.svg" alt="Google" class="social-icon">
+            <span>Sign up with Google</span>
+          </button>
+          
+          <button id="github-signup" class="btn btn-github w-full">
+            <img src="assets/icons/github-icon.svg" alt="GitHub" class="social-icon">
+            <span>Sign up with GitHub</span>
+          </button>
+        </div>
+        
+        <!-- OR Divider -->
+        <div class="divider">
+          <span>OR</span>
+        </div>
+        
+        <!-- Email Signup Form -->
+        <form id="signup-form" class="auth-form">
+          <div class="form-group">
+            <label for="display-name">Display Name</label>
+            <input type="text" id="display-name" name="display-name" placeholder="Your Name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required>
+          </div>
+          
+          <div id="signup-error" class="error-message"></div>
+          
+          <button type="submit" id="signup-button" class="btn btn-primary w-full">
+            <span>Sign Up</span>
+          </button>
+        </form>
+      </div>
+      
+      <div class="auth-footer">
+        <p>Already have an account? <a href="index.html">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <script type="module">
+    import { signUpWithEmail, signInWithGoogle, signInWithGitHub } from './js/auth.js';
+    import { showToast } from './js/utils.js';
+    
+    // Signup functionality will be implemented in a future story
+    document.addEventListener('DOMContentLoaded', () => {
+      // Display a message that this page will be implemented in a future story
+      showToast('Signup functionality will be implemented in a future story', 'info');
+    });
+  </script>
+</body>
+</html>
