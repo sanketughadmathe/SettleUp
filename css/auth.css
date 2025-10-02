@@ -1,4 +1,4 @@
-/* ===================================================== 
+/* =====================================================
    AUTH PAGES STYLES
    ===================================================== */
 
@@ -192,9 +192,9 @@
   .auth-card {
     max-width: 100%;
   }
-  
-  .auth-header, 
-  .auth-body, 
+
+  .auth-header,
+  .auth-body,
   .auth-footer {
     padding-left: var(--spacing-md);
     padding-right: var(--spacing-md);
