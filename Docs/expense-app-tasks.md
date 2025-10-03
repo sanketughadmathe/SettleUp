@@ -1,12 +1,12 @@
 # Expense Splitting App - Development Tasks
 
 ## Epic 1: Project Setup & Infrastructure
-**Goal**: Set up development environment and Supabase backend  
+**Goal**: Set up development environment and Supabase backend
 **Estimated Time**: 2-3 hours
 
 ### Story 1.1: Project Structure Setup
-**As a** developer  
-**I want** to set up the project file structure  
+**As a** developer
+**I want** to set up the project file structure
 **So that** I have an organized codebase
 
 **Tasks**:
@@ -15,7 +15,7 @@
 - [ ] Create CSS folder with files (styles.css, components.css, auth.css)
 - [ ] Create JS folder with files (auth.js, dashboard.js, group.js, profile.js, utils.js, supabase-client.js)
 - [ ] Create assets folder for icons
-- [ ] Download/create Google and GitHub icons
+- [ ] Download/create Google icon
 
 **Acceptance Criteria**:
 - All files and folders exist
@@ -24,8 +24,8 @@
 ---
 
 ### Story 1.2: Supabase Project Setup
-**As a** developer  
-**I want** to configure Supabase backend  
+**As a** developer
+**I want** to configure Supabase backend
 **So that** I have database and auth ready
 
 **Tasks**:
@@ -33,21 +33,19 @@
 - [ ] Copy project URL and anon key
 - [ ] Enable email authentication
 - [ ] Set up Google OAuth provider with credentials
-- [ ] Set up GitHub OAuth provider with credentials
 - [ ] Configure redirect URLs for OAuth
 
 **Acceptance Criteria**:
 - Supabase project is live
 - Email auth enabled
 - Google OAuth configured and tested
-- GitHub OAuth configured and tested
 - API keys stored securely
 
 ---
 
 ### Story 1.3: Database Schema Creation
-**As a** developer  
-**I want** to create all database tables  
+**As a** developer
+**I want** to create all database tables
 **So that** I can store user data
 
 **Tasks**:
@@ -69,8 +67,8 @@
 ---
 
 ### Story 1.4: Row Level Security (RLS)
-**As a** developer  
-**I want** to implement RLS policies  
+**As a** developer
+**I want** to implement RLS policies
 **So that** users can only access their own data
 
 **Tasks**:
@@ -92,12 +90,12 @@
 ---
 
 ## Epic 2: Authentication & User Management
-**Goal**: Implement all authentication methods and user profiles  
+**Goal**: Implement all authentication methods and user profiles
 **Estimated Time**: 4-5 hours
 
 ### Story 2.1: Supabase Client Initialization
-**As a** developer  
-**I want** to initialize Supabase client  
+**As a** developer
+**I want** to initialize Supabase client
 **So that** I can use it across the app
 
 **Tasks**:
@@ -114,21 +112,19 @@
 ---
 
 ### Story 2.2: Login Page with Social Auth
-**As a** user  
-**I want** to log in with email or social accounts  
+**As a** user
+**I want** to log in with email or social accounts
 **So that** I can access the app
 
 **Tasks**:
 - [ ] Create index.html structure
 - [ ] Add Google login button with icon
-- [ ] Add GitHub login button with icon
 - [ ] Add OR divider
 - [ ] Add email/password login form
 - [ ] Add link to signup page
 - [ ] Style social auth buttons (auth.css)
 - [ ] Implement email login (auth.js)
 - [ ] Implement Google OAuth (auth.js)
-- [ ] Implement GitHub OAuth (auth.js)
 - [ ] Add loading states during OAuth
 - [ ] Add error handling and toasts
 
@@ -137,20 +133,18 @@
 - Social buttons match brand guidelines
 - Email login works
 - Google OAuth redirects and logs in
-- GitHub OAuth redirects and logs in
 - Error messages display properly
 
 ---
 
 ### Story 2.3: Signup Page with Social Auth
-**As a** new user  
-**I want** to sign up with email or social accounts  
+**As a** new user
+**I want** to sign up with email or social accounts
 **So that** I can create an account
 
 **Tasks**:
 - [ ] Create signup.html structure
 - [ ] Add Google signup button
-- [ ] Add GitHub signup button
 - [ ] Add OR divider
 - [ ] Add signup form (email, password, display name)
 - [ ] Add link back to login
@@ -172,8 +166,8 @@
 ---
 
 ### Story 2.4: OAuth Callback Handler
-**As a** user  
-**I want** OAuth login to complete smoothly  
+**As a** user
+**I want** OAuth login to complete smoothly
 **So that** I'm logged in after granting permissions
 
 **Tasks**:
@@ -198,14 +192,14 @@
 ---
 
 ### Story 2.5: Profile Page
-**As a** user  
-**I want** to view and edit my profile  
+**As a** user
+**I want** to view and edit my profile
 **So that** I can update my information
 
 **Tasks**:
 - [ ] Create profile.html structure
 - [ ] Display profile picture (circular avatar)
-- [ ] Show auth provider badge (Google/GitHub/Email icon)
+- [ ] Show auth provider badge (Google/Email icon)
 - [ ] Show display name (editable input)
 - [ ] Show email (read-only)
 - [ ] Add profile picture URL input (allow override)
@@ -229,8 +223,8 @@
 ---
 
 ### Story 2.6: Auth State Management
-**As a** developer  
-**I want** to manage auth state globally  
+**As a** developer
+**I want** to manage auth state globally
 **So that** pages redirect based on login status
 
 **Tasks**:
@@ -251,12 +245,12 @@
 ---
 
 ## Epic 3: Group Management
-**Goal**: Implement group CRUD operations and member management  
+**Goal**: Implement group CRUD operations and member management
 **Estimated Time**: 3-4 hours
 
 ### Story 3.1: Dashboard Structure
-**As a** user  
-**I want** to see my dashboard  
+**As a** user
+**I want** to see my dashboard
 **So that** I can view all my groups
 
 **Tasks**:
@@ -280,8 +274,8 @@
 ---
 
 ### Story 3.2: Create Group
-**As a** user  
-**I want** to create a new group  
+**As a** user
+**I want** to create a new group
 **So that** I can track expenses with others
 
 **Tasks**:
@@ -308,8 +302,8 @@
 ---
 
 ### Story 3.3: Display Groups List
-**As a** user  
-**I want** to see all my groups  
+**As a** user
+**I want** to see all my groups
 **So that** I can navigate to them
 
 **Tasks**:
@@ -334,8 +328,8 @@
 ---
 
 ### Story 3.4: Group Detail Page Structure
-**As a** user  
-**I want** to view group details  
+**As a** user
+**I want** to view group details
 **So that** I can see expenses and members
 
 **Tasks**:
@@ -363,8 +357,8 @@
 ---
 
 ### Story 3.5: Display Group Members
-**As a** user  
-**I want** to see all group members  
+**As a** user
+**I want** to see all group members
 **So that** I know who's in the group
 
 **Tasks**:
@@ -387,8 +381,8 @@
 ---
 
 ### Story 3.6: Add Member to Group
-**As a** user  
-**I want** to add members by email  
+**As a** user
+**I want** to add members by email
 **So that** I can share expenses with them
 
 **Tasks**:
@@ -414,8 +408,8 @@
 ---
 
 ### Story 3.7: Group Settings
-**As a** user  
-**I want** to manage group settings  
+**As a** user
+**I want** to manage group settings
 **So that** I can edit or leave groups
 
 **Tasks**:
@@ -442,12 +436,12 @@
 ---
 
 ## Epic 4: Expense Management
-**Goal**: Implement expense CRUD with all split types  
+**Goal**: Implement expense CRUD with all split types
 **Estimated Time**: 5-6 hours
 
 ### Story 4.1: Add Expense - Basic Structure
-**As a** user  
-**I want** to add an expense  
+**As a** user
+**I want** to add an expense
 **So that** I can track what I paid
 
 **Tasks**:
@@ -472,8 +466,8 @@
 ---
 
 ### Story 4.2: Split Type Selector
-**As a** user  
-**I want** to choose how to split an expense  
+**As a** user
+**I want** to choose how to split an expense
 **So that** I can split fairly
 
 **Tasks**:
@@ -492,8 +486,8 @@
 ---
 
 ### Story 4.3: Equal Split Implementation
-**As a** user  
-**I want** to split an expense equally  
+**As a** user
+**I want** to split an expense equally
 **So that** everyone pays the same
 
 **Tasks**:
@@ -516,8 +510,8 @@
 ---
 
 ### Story 4.4: Unequal Split Implementation
-**As a** user  
-**I want** to specify exact amounts per person  
+**As a** user
+**I want** to specify exact amounts per person
 **So that** I can split unevenly
 
 **Tasks**:
@@ -539,8 +533,8 @@
 ---
 
 ### Story 4.5: Percentage Split Implementation
-**As a** user  
-**I want** to split by percentage  
+**As a** user
+**I want** to split by percentage
 **So that** I can split proportionally
 
 **Tasks**:
@@ -563,8 +557,8 @@
 ---
 
 ### Story 4.6: Shares Split Implementation
-**As a** user  
-**I want** to split by shares  
+**As a** user
+**I want** to split by shares
 **So that** I can split by units/portions
 
 **Tasks**:
@@ -585,8 +579,8 @@
 ---
 
 ### Story 4.7: Display Expenses List
-**As a** user  
-**I want** to see all group expenses  
+**As a** user
+**I want** to see all group expenses
 **So that** I can track spending
 
 **Tasks**:
@@ -613,8 +607,8 @@
 ---
 
 ### Story 4.8: Category Filter
-**As a** user  
-**I want** to filter expenses by category  
+**As a** user
+**I want** to filter expenses by category
 **So that** I can find specific types
 
 **Tasks**:
@@ -635,8 +629,8 @@
 ---
 
 ### Story 4.9: Edit Expense
-**As a** user  
-**I want** to edit my expenses  
+**As a** user
+**I want** to edit my expenses
 **So that** I can fix mistakes
 
 **Tasks**:
@@ -661,8 +655,8 @@
 ---
 
 ### Story 4.10: Delete Expense
-**As a** user  
-**I want** to delete my expenses  
+**As a** user
+**I want** to delete my expenses
 **So that** I can remove mistakes
 
 **Tasks**:
@@ -684,12 +678,12 @@
 ---
 
 ## Epic 5: Balance & Settlement
-**Goal**: Calculate balances and allow settlements  
+**Goal**: Calculate balances and allow settlements
 **Estimated Time**: 3-4 hours
 
 ### Story 5.1: Balance Calculation
-**As a** user  
-**I want** to see who owes what  
+**As a** user
+**I want** to see who owes what
 **So that** I know how to settle up
 
 **Tasks**:
@@ -714,8 +708,8 @@
 ---
 
 ### Story 5.2: Balance Display UI
-**As a** user  
-**I want** to see balances clearly  
+**As a** user
+**I want** to see balances clearly
 **So that** I understand my financial status
 
 **Tasks**:
@@ -737,8 +731,8 @@
 ---
 
 ### Story 5.3: Settle Up Modal
-**As a** user  
-**I want** to record a payment  
+**As a** user
+**I want** to record a payment
 **So that** I can settle debts
 
 **Tasks**:
@@ -763,8 +757,8 @@
 ---
 
 ### Story 5.4: Record Settlement
-**As a** user  
-**I want** to save a settlement  
+**As a** user
+**I want** to save a settlement
 **So that** balances update
 
 **Tasks**:
@@ -786,8 +780,8 @@
 ---
 
 ### Story 5.5: Settlement History
-**As a** user  
-**I want** to see past settlements  
+**As a** user
+**I want** to see past settlements
 **So that** I can track payments
 
 **Tasks**:
@@ -812,12 +806,12 @@
 ---
 
 ## Epic 6: UI Polish & Utilities
-**Goal**: Add polish, responsiveness, and helper functions  
+**Goal**: Add polish, responsiveness, and helper functions
 **Estimated Time**: 2-3 hours
 
 ### Story 6.1: Utility Functions
-**As a** developer  
-**I want** reusable utility functions  
+**As a** developer
+**I want** reusable utility functions
 **So that** I can write DRY code
 
 **Tasks**:
@@ -838,8 +832,8 @@
 ---
 
 ### Story 6.2: Toast Notifications
-**As a** user  
-**I want** to see success/error messages  
+**As a** user
+**I want** to see success/error messages
 **So that** I know if actions worked
 
 **Tasks**:
@@ -862,8 +856,8 @@
 ---
 
 ### Story 6.3: Loading States
-**As a** user  
-**I want** to see loading indicators  
+**As a** user
+**I want** to see loading indicators
 **So that** I know the app is working
 
 **Tasks**:
@@ -884,8 +878,8 @@
 ---
 
 ### Story 6.4: Responsive Design
-**As a** user  
-**I want** the app to work on mobile  
+**As a** user
+**I want** the app to work on mobile
 **So that** I can use it anywhere
 
 **Tasks**:
@@ -908,8 +902,8 @@
 ---
 
 ### Story 6.5: Avatar System
-**As a** user  
-**I want** to see profile pictures  
+**As a** user
+**I want** to see profile pictures
 **So that** I can identify people
 
 **Tasks**:
@@ -931,8 +925,8 @@
 ---
 
 ### Story 6.6: Error Handling
-**As a** developer  
-**I want** robust error handling  
+**As a** developer
+**I want** robust error handling
 **So that** the app doesn't break
 
 **Tasks**:
@@ -954,12 +948,12 @@
 ---
 
 ## Epic 7: Testing & Deployment
-**Goal**: Test all features and deploy  
+**Goal**: Test all features and deploy
 **Estimated Time**: 2-3 hours
 
 ### Story 7.1: Authentication Testing
-**As a** tester  
-**I want** to verify all auth methods work  
+**As a** tester
+**I want** to verify all auth methods work
 **So that** users can access the app
 
 **Tasks**:
@@ -967,8 +961,6 @@
 - [ ] Test email login flow
 - [ ] Test Google OAuth signup
 - [ ] Test Google OAuth login (returning user)
-- [ ] Test GitHub OAuth signup
-- [ ] Test GitHub OAuth login (returning user)
 - [ ] Test logout from all auth methods
 - [ ] Test auth state persistence
 - [ ] Test protected route redirects
@@ -983,8 +975,8 @@
 ---
 
 ### Story 7.2: Feature Testing
-**As a** tester  
-**I want** to verify all features work  
+**As a** tester
+**I want** to verify all features work
 **So that** users have a good experience
 
 **Tasks**:
@@ -1009,8 +1001,8 @@
 ---
 
 ### Story 7.3: Bug Fixes
-**As a** developer  
-**I want** to fix any bugs found  
+**As a** developer
+**I want** to fix any bugs found
 **So that** the app is stable
 
 **Tasks**:
@@ -1029,8 +1021,8 @@
 ---
 
 ### Story 7.4: Documentation
-**As a** developer  
-**I want** to document the codebase  
+**As a** developer
+**I want** to document the codebase
 **So that** it's maintainable
 
 **Tasks**:
@@ -1049,8 +1041,8 @@
 ---
 
 ### Story 7.5: Deployment
-**As a** developer  
-**I want** to deploy the app  
+**As a** developer
+**I want** to deploy the app
 **So that** users can access it
 
 **Tasks**:
@@ -1101,11 +1093,6 @@ Before you start coding, complete these setup tasks:
   - Create OAuth 2.0 credentials
   - Note: Client ID and Client Secret
 
-- [ ] **GitHub OAuth Setup**
-  - Go to GitHub Settings > Developer settings > OAuth Apps
-  - Create New OAuth App
-  - Note: Client ID and Client Secret
-
 - [ ] **Supabase Project**
   - Create new project at [supabase.com](https://supabase.com)
   - Wait for project to initialize
@@ -1118,7 +1105,7 @@ Before you start coding, complete these setup tasks:
 
 ### Must Have (Core MVP)
 - ✅ Email authentication
-- ✅ Google & GitHub OAuth
+- ✅ Google OAuth
 - ✅ Profile management
 - ✅ Create/view groups
 - ✅ Add members to groups
@@ -1149,7 +1136,7 @@ Before you start coding, complete these setup tasks:
 ## Common Pitfalls & Solutions
 
 ### Issue: OAuth not working
-**Solution**: 
+**Solution**:
 - Double-check redirect URLs match exactly
 - Use `http://localhost:3000` for local development
 - Update URLs in both Supabase AND OAuth provider dashboards
@@ -1212,7 +1199,7 @@ WHERE gm.user_id = 'user-uuid';
 
 **Get group expenses with splits:**
 ```sql
-SELECT 
+SELECT
   e.*,
   json_agg(es.*) as splits
 FROM expenses e
@@ -1248,12 +1235,12 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 // auth.js
 async function checkAuth() {
   const { data: { session } } = await supabase.auth.getSession()
-  
+
   if (!session) {
     window.location.href = '/index.html'
     return null
   }
-  
+
   return session.user
 }
 ```
@@ -1268,7 +1255,7 @@ async function signInWithGoogle() {
       redirectTo: `${window.location.origin}/auth-callback.html`
     }
   })
-  
+
   if (error) console.error(error)
 }
 ```
@@ -1281,7 +1268,7 @@ function showToast(message, type = 'info') {
   toast.className = `toast toast-${type}`
   toast.textContent = message
   document.body.appendChild(toast)
-  
+
   setTimeout(() => toast.classList.add('show'), 10)
   setTimeout(() => {
     toast.classList.remove('show')
@@ -1296,7 +1283,7 @@ function showToast(message, type = 'info') {
 function calculateEqualSplit(amount, members) {
   const baseAmount = Math.floor((amount / members.length) * 100) / 100
   const remainder = amount - (baseAmount * members.length)
-  
+
   return members.map((member, index) => ({
     user_id: member.id,
     amount: index === 0 ? baseAmount + remainder : baseAmount,
@@ -1310,25 +1297,25 @@ function calculateEqualSplit(amount, members) {
 // utils.js
 function calculateBalances(expenses, settlements, members) {
   const balances = {}
-  
+
   // Initialize
   members.forEach(m => balances[m.id] = 0)
-  
+
   // Process expenses
   expenses.forEach(expense => {
     balances[expense.paid_by] += expense.amount
-    
+
     expense.splits.forEach(split => {
       balances[split.user_id] -= split.amount
     })
   })
-  
+
   // Process settlements
   settlements.forEach(settlement => {
     balances[settlement.paid_by] -= settlement.amount
     balances[settlement.paid_to] += settlement.amount
   })
-  
+
   return balances
 }
 ```
@@ -1340,10 +1327,8 @@ function calculateBalances(expenses, settlements, members) {
 ### Authentication
 - [ ] Sign up with email creates account and profile
 - [ ] Sign up with Google creates account and profile with picture
-- [ ] Sign up with GitHub creates account and profile with picture
 - [ ] Login with email works for existing users
 - [ ] Login with Google works for existing users
-- [ ] Login with GitHub works for existing users
 - [ ] Logout clears session
 - [ ] Protected pages redirect to login
 - [ ] Already logged in users redirect to dashboard
@@ -1442,11 +1427,9 @@ function calculateBalances(expenses, settlements, members) {
 
 ### OAuth Setup Guides
 - [Google OAuth Setup](https://support.google.com/cloud/answer/6158849)
-- [GitHub OAuth Setup](https://docs.github.com/en/developers/apps/building-oauth-apps/creating-an-oauth-app)
 
 ### Design Resources
 - [Google Button Guidelines](https://developers.google.com/identity/branding-guidelines)
-- [GitHub Button Guidelines](https://github.com/logos)
 
 ---
 

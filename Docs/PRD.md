@@ -12,17 +12,15 @@ A comprehensive expense splitting application that allows users to track shared 
 - **Sign up** with:
   - Email and password
   - Google OAuth
-  - GitHub OAuth
 - **Login** with:
   - Email and password
   - Google OAuth
-  - GitHub OAuth
 - **Logout** functionality
 - **User Profile**:
   - Display name (auto-populated from social auth or manual entry)
   - Email (read-only, from auth provider)
   - Profile picture URL (auto-populated from social auth or manual entry)
-  - Auth provider indicator (email/google/github)
+  - Auth provider indicator (email/google)
   - Edit profile functionality
 - Use Supabase Auth for all authentication methods
 
@@ -77,7 +75,6 @@ A comprehensive expense splitting application that allows users to track shared 
    - Login form (email/password)
    - **Social login buttons**:
      - "Continue with Google" button
-     - "Continue with GitHub" button
    - OR divider
    - Email/password login form
    - Link to signup
@@ -85,7 +82,6 @@ A comprehensive expense splitting application that allows users to track shared 
 2. **Signup Page** (`signup.html`)
    - **Social signup buttons**:
      - "Sign up with Google" button
-     - "Sign up with GitHub" button
    - OR divider
    - Registration form (email/password/display name)
    - Link back to login
@@ -99,7 +95,7 @@ A comprehensive expense splitting application that allows users to track shared 
 
 4. **Profile Page** (`profile.html`)
    - Profile picture (from social auth or custom URL)
-   - Auth provider badge (Google/GitHub/Email icon)
+   - Auth provider badge (Google/Email icon)
    - Edit display name
    - Edit profile picture URL (if not from social auth, or to override)
    - View email (read-only)
@@ -150,7 +146,6 @@ A comprehensive expense splitting application that allows users to track shared 
 - Use CSS variables for theming
 - **Social auth buttons** styled according to brand guidelines:
   - Google: White background, Google logo, "Continue with Google" text
-  - GitHub: Dark background, GitHub logo, "Continue with GitHub" text
 - Color-coded categories
 - Icons for categories (can use Unicode or simple CSS shapes)
 - Profile pictures displayed as circular avatars
@@ -168,16 +163,16 @@ A comprehensive expense splitting application that allows users to track shared 
 - `id` (UUID, primary key)
 - `email` (string)
 - `raw_user_meta_data` (jsonb) - contains social auth data
-  - `avatar_url` (from Google/GitHub)
-  - `full_name` (from Google/GitHub)
-  - `provider` (google/github/email)
+  - `avatar_url` (from Google)
+  - `full_name` (from Google)
+  - `provider` (google/email)
 - Created automatically by Supabase Auth
 
 **profiles**
 - `id` (UUID, primary key, foreign key to auth.users)
 - `display_name` (string)
 - `profile_picture_url` (string, nullable)
-- `auth_provider` (string: 'email', 'google', 'github')
+- `auth_provider` (string: 'email', 'google')
 - `created_at` (timestamp)
 - `updated_at` (timestamp)
 
@@ -258,7 +253,6 @@ A comprehensive expense splitting application that allows users to track shared 
   /assets
     /icons
       google-icon.svg
-      github-icon.svg
 ```
 
 #### 5.2 Key JavaScript Functionality
@@ -269,8 +263,8 @@ A comprehensive expense splitting application that allows users to track shared 
   - Create account
   - Create profile with display name
 - **Handle email/password login**
-- **Handle social auth (Google/GitHub)**:
-  - `supabase.auth.signInWithOAuth({ provider: 'google' })` or `'github'`
+- **Handle social auth (Google)**:
+  - `supabase.auth.signInWithOAuth({ provider: 'google' })`
   - Redirect to OAuth provider
   - Handle callback on return
   - Extract profile data from OAuth response
@@ -354,24 +348,6 @@ async function signInWithGoogle() {
 
   if (error) {
     showToast('Error signing in with Google', 'error');
-    console.error(error);
-  }
-}
-```
-
-**GitHub OAuth Setup**:
-```javascript
-// In auth.js
-async function signInWithGitHub() {
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: 'github',
-    options: {
-      redirectTo: `${window.location.origin}/auth-callback.html`
-    }
-  });
-
-  if (error) {
-    showToast('Error signing in with GitHub', 'error');
     console.error(error);
   }
 }
@@ -476,17 +452,6 @@ For each group:
      - Enable Google+ API
      - Create OAuth 2.0 credentials
      - Add authorized redirect URI: `https://[your-project-ref].supabase.co/auth/v1/callback`
-     - Copy Client ID and Client Secret
-   - Paste credentials in Supabase dashboard
-   - Save
-
-   **GitHub OAuth**:
-   - Go to Authentication > Providers > GitHub
-   - Enable GitHub provider
-   - Get GitHub OAuth credentials:
-     - Go to GitHub Settings > Developer settings > OAuth Apps
-     - Create New OAuth App
-     - Set Authorization callback URL: `https://[your-project-ref].supabase.co/auth/v1/callback`
      - Copy Client ID and Client Secret
    - Paste credentials in Supabase dashboard
    - Save
@@ -653,7 +618,7 @@ ON settlements FOR INSERT WITH CHECK (
 #### 7.4 Profile Management
 1. Click profile avatar/name → Go to profile page
 2. See current profile picture (from social auth or custom)
-3. See auth provider badge (Google/GitHub/Email icon)
+3. See auth provider badge (Google/Email icon)
 4. Can edit display name
 5. Can add/change profile picture URL (override social auth)
 6. Save → Changes reflect across app
@@ -690,27 +655,6 @@ ON settlements FOR INSERT WITH CHECK (
 .google-btn:hover {
   background: #f8f9fa;
   box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-}
-```
-
-#### 8.2 GitHub Button
-```css
-.github-btn {
-  background: #24292e;
-  border: 1px solid #24292e;
-  color: white;
-  font-size: 14px;
-  padding: 12px 16px;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.github-btn:hover {
-  background: #2c3238;
 }
 ```
 
@@ -762,12 +706,11 @@ Hardcoded categories with icons/colors:
 
 **Pre-Development (30 minutes)**
 - Set up Google OAuth credentials
-- Set up GitHub OAuth credentials
 - Configure Supabase authentication providers
 
 **Day 1 (Saturday) - 10 hours**
 - Hour 1-2: Supabase setup, tables, RLS policies, triggers for profile creation
-- Hour 3-4: Auth pages with social auth buttons (Google/GitHub/Email)
+- Hour 3-4: Auth pages with social auth buttons (Google/Email)
 - Hour 5-6: OAuth callback handler, profile creation from social data
 - Hour 7-8: Dashboard and group creation/listing with avatars
 - Hour 9-10: Profile page with auth provider display and edit functionality
@@ -811,7 +754,7 @@ Hardcoded categories with icons/colors:
 **Solution**: Create reusable utility functions for each split type with thorough validation
 
 #### Challenge 5: Social Auth Testing
-**Solution**: Test with real Google/GitHub accounts, use Supabase auth logs to debug
+**Solution**: Test with real Google account, use Supabase auth logs to debug
 
 ---
 
@@ -842,7 +785,7 @@ Hardcoded categories with icons/colors:
 
 #### 14.1 Profile Picture Priority
 1. **User-set custom URL** (if they override)
-2. **OAuth provider picture** (Google/GitHub avatar)
+2. **OAuth provider picture** (Google avatar)
 3. **Generated initials avatar** (fallback)
 
 #### 14.2 Initials Avatar Generation
@@ -904,7 +847,7 @@ function generateInitialsAvatar(displayName) {
 - Balance calculations are accurate: **100% accuracy**
 - App works on mobile and desktop: **Fully responsive**
 - No data loss on refresh: **Persistent storage**
-- All auth methods work seamlessly: **Email, Google, GitHub**
+- All auth methods work seamlessly: **Email, Google**
 
 ---
 
@@ -914,8 +857,6 @@ function generateInitialsAvatar(displayName) {
 - [ ] Email signup and login works
 - [ ] Google OAuth signup works
 - [ ] Google OAuth login works (returning user)
-- [ ] GitHub OAuth signup works
-- [ ] GitHub OAuth login works (returning user)
 - [ ] Profile auto-created with social data
 - [ ] Profile picture displays correctly
 - [ ] Logout works for all auth methods
@@ -942,10 +883,10 @@ function generateInitialsAvatar(displayName) {
 
 ## Ready to Build! 🚀
 
-This enhanced PRD now includes complete social authentication with Google and GitHub OAuth, automatic profile creation from social data, and avatar management. The implementation remains achievable in a weekend by following the structured approach.
+This enhanced PRD now includes complete social authentication with Google OAuth, automatic profile creation from social data, and avatar management. The implementation remains achievable in a weekend by following the structured approach.
 
 **Priority order for development**:
-1. Supabase OAuth setup (Google + GitHub)
+1. Supabase OAuth setup (Google)
 2. Auth pages with social buttons
 3. OAuth callback handler
 4. Profile auto-creation from social data
@@ -957,4 +898,4 @@ This enhanced PRD now includes complete social authentication with Google and Gi
 10. Group settings
 11. Polish & testing
 
-**Pro tip**: Test social auth early and often. Get Google and GitHub OAuth working first before building complex features!
+**Pro tip**: Test social auth early and often. Get Google OAuth working first before building complex features!

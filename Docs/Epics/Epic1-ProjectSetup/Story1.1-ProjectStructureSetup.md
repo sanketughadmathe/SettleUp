@@ -9,7 +9,7 @@
 - [x] Create CSS folder with files (styles.css, components.css, auth.css)
 - [x] Create JS folder with files (auth.js, dashboard.js, group.js, profile.js, utils.js, supabase-client.js)
 - [x] Create assets folder for icons
-- [x] Download/create Google and GitHub icons
+- [x] Download/create Google icon
 
 ## Acceptance Criteria
 - All files and folders exist

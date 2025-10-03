@@ -78,30 +78,6 @@ async function signInWithGoogle() {
   }
 }
 
-// Function to handle GitHub OAuth sign in
-async function signInWithGitHub() {
-  try {
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: 'github',
-      options: {
-        redirectTo: `${window.location.origin}/auth-callback.html`
-      }
-    });
-
-    if (error) {
-      showToast('Error signing in with GitHub', 'error');
-      console.error(error);
-      return { success: false, error };
-    }
-
-    return { success: true, data };
-  } catch (err) {
-    console.error('Unexpected error during GitHub sign in:', err);
-    showToast('An unexpected error occurred', 'error');
-    return { success: false, error: err };
-  }
-}
-
 // Function to handle logout
 async function signOut() {
   try {
@@ -166,7 +142,6 @@ export {
   signUpWithEmail,
   signInWithEmail,
   signInWithGoogle,
-  signInWithGitHub,
   signOut,
   getCurrentUser,
   requireAuth

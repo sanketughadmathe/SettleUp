@@ -6,7 +6,7 @@
 ## Tasks
 - [ ] Create profile.html structure
 - [ ] Display profile picture (circular avatar)
-- [ ] Show auth provider badge (Google/GitHub/Email icon)
+- [ ] Show auth provider badge (Google/Email icon)
 - [ ] Show display name (editable input)
 - [ ] Show email (read-only)
 - [ ] Add profile picture URL input (allow override)

@@ -6,7 +6,6 @@
 ## Tasks
 - [ ] Create signup.html structure
 - [ ] Add Google signup button
-- [ ] Add GitHub signup button
 - [ ] Add OR divider
 - [ ] Add signup form (email, password, display name)
 - [ ] Add link back to login

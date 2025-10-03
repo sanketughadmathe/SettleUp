@@ -8,8 +8,6 @@
 - [ ] Test email login flow
 - [ ] Test Google OAuth signup
 - [ ] Test Google OAuth login (returning user)
-- [ ] Test GitHub OAuth signup
-- [ ] Test GitHub OAuth login (returning user)
 - [ ] Test logout from all auth methods
 - [ ] Test auth state persistence
 - [ ] Test protected route redirects

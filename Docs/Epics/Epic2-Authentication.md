@@ -28,14 +28,12 @@
 **Tasks**:
 - [ ] Create index.html structure
 - [ ] Add Google login button with icon
-- [ ] Add GitHub login button with icon
 - [ ] Add OR divider
 - [ ] Add email/password login form
 - [ ] Add link to signup page
 - [ ] Style social auth buttons (auth.css)
 - [ ] Implement email login (auth.js)
 - [ ] Implement Google OAuth (auth.js)
-- [ ] Implement GitHub OAuth (auth.js)
 - [ ] Add loading states during OAuth
 - [ ] Add error handling and toasts
 
@@ -44,7 +42,6 @@
 - Social buttons match brand guidelines
 - Email login works
 - Google OAuth redirects and logs in
-- GitHub OAuth redirects and logs in
 - Error messages display properly
 
 ---
@@ -57,7 +54,6 @@
 **Tasks**:
 - [ ] Create signup.html structure
 - [ ] Add Google signup button
-- [ ] Add GitHub signup button
 - [ ] Add OR divider
 - [ ] Add signup form (email, password, display name)
 - [ ] Add link back to login
@@ -112,7 +108,7 @@
 **Tasks**:
 - [ ] Create profile.html structure
 - [ ] Display profile picture (circular avatar)
-- [ ] Show auth provider badge (Google/GitHub/Email icon)
+- [ ] Show auth provider badge (Google/Email icon)
 - [ ] Show display name (editable input)
 - [ ] Show email (read-only)
 - [ ] Add profile picture URL input (allow override)
